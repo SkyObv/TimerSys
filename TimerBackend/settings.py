@@ -1,6 +1,6 @@
 import os
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))                               # 项目问价根目录
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))                               # 项目根目录
 
 # 数据库配置 mysql://用户名:密码@主机:端口/数据库名
 DATABASE_URL = 'mysql://root:root@localhost:3306/TimerBackend'
