@@ -1,14 +1,13 @@
 from fastapi import FastAPI
-from apps.machines.urls import router as machines_router
 from apps.dispatch_main.urls import router as dispatch_main_router
 from tortoise.contrib.fastapi import register_tortoise
 from server import settings
 from fastapi.middleware.cors import CORSMiddleware
 
 def create_app() -> FastAPI:
-    """FastAPI app 应用工厂函数"""
+    """调度服务"""
     app = FastAPI(
-        title="TimerTask",
+        title="Dispatch API",
     )
     # 中间键配置
     app.add_middleware(
@@ -25,6 +24,5 @@ def create_app() -> FastAPI:
         add_exception_handlers=True,
     )
     # 注册路由
-    app.include_router(machines_router)
     app.include_router(dispatch_main_router)
     return app
