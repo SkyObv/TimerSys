@@ -25,7 +25,8 @@ TORTOISE_ORM = {
     "apps": {
         "models": {
             "models": [                                                        # 模型路径
-                "apps.machines.models",
+                "apps.dispatch_main.models",
+                "apps.machinery.models",
             ],
             "default_connection": "default",                                   # 默认连接
             "migrations": "apps.migrations",                                   # 迁移文件位置
