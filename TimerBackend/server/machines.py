@@ -3,11 +3,13 @@ from apps.machines.urls import router as machines_router
 from tortoise.contrib.fastapi import register_tortoise
 from server import settings
 from fastapi.middleware.cors import CORSMiddleware
+from server.initialize import machine_lifespan
 
 def create_app() -> FastAPI:
     """执行器服务"""
     app = FastAPI(
         title="Machines API",
+        lifespan=machine_lifespan,
     )
     # 中间键配置
     app.add_middleware(

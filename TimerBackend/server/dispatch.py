@@ -3,11 +3,13 @@ from apps.dispatch_main.urls import router as dispatch_main_router
 from tortoise.contrib.fastapi import register_tortoise
 from server import settings
 from fastapi.middleware.cors import CORSMiddleware
+from server.initialize import dispatch_lifespan
 
 def create_app() -> FastAPI:
     """调度服务"""
     app = FastAPI(
         title="Dispatch API",
+        lifespan=dispatch_lifespan,
     )
     # 中间键配置
     app.add_middleware(
