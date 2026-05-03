@@ -13,7 +13,7 @@ DISPATCH_CONFING = {
 MACHINE_CONFING = {
     "ip" : "127.0.0.1",
     "port" : "9000",
-    "type" : "0",
+    "type" : "1",
     "worker" : 1
 }
 

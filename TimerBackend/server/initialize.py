@@ -11,11 +11,13 @@ async def dispatch_lifespan(app : FastAPI):
     """主服务启动初始化"""
     # 初始化本机配置信息
     machine, created = await Machine.update_or_create(
-        name=f"主服务_{settings.DISPATCH_CONFING["ip"]}",
         ip=settings.DISPATCH_CONFING["ip"],
         port=settings.DISPATCH_CONFING["port"],
-        type=settings.DISPATCH_CONFING["type"],
-        status='0'
+        defaults={
+            "name": f"主服务_{settings.DISPATCH_CONFING['ip']}",
+            "type": settings.DISPATCH_CONFING["type"],
+            "status": "0",
+        },
     )
     if created:
         print(f"本机信息已注册: {machine.ip}:{machine.port}")
@@ -33,11 +35,13 @@ async def machine_lifespan(app : FastAPI):
     """从服务启动初始化"""
     # 初始化本机配置信息
     machine, created = await Machine.update_or_create(
-        name=f"主服务_{settings.MACHINE_CONFING["ip"]}",
         ip=settings.MACHINE_CONFING["ip"],
         port=settings.MACHINE_CONFING["port"],
-        type=settings.MACHINE_CONFING["type"],
-        status='0'
+        defaults={
+            "name": f"从服务_{settings.MACHINE_CONFING['ip']}",
+            "type": settings.MACHINE_CONFING["type"],
+            "status": "0",
+        },
     )
     if created:
         print(f"本机信息已注册: {machine.ip}:{machine.port}")
