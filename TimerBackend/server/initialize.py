@@ -3,8 +3,10 @@ from fastapi import FastAPI
 from apps.dispatch_main.models import Machine
 from server import settings
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
+import logging
 
-scheduler = AsyncIOScheduler()                                                 # 创建调度器
+logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
+scheduler_dispatch = AsyncIOScheduler()                                        # 创建调度器
 
 @asynccontextmanager
 async def dispatch_lifespan(app : FastAPI):
@@ -20,15 +22,20 @@ async def dispatch_lifespan(app : FastAPI):
         },
     )
     if created:
-        print(f"本机信息已注册: {machine.ip}:{machine.port}")
+        logger.info(f"本机信息已注册: {machine.ip}:{machine.port}")
     else:
-        print(f"本机信息已更新: {machine.ip}:{machine.port}")
+        logger.info(f"本机信息已更新: {machine.ip}:{machine.port}")
     # 启动检查心跳服务
+    import apps.dispatch_main.task
+    scheduler_dispatch.start()
+    logger.info('定时任务以启动！')
     yield
     # 跟新本机状态
     machine.status = "1"
     await machine.save()
-    print(f"服务已关闭，状态已更新: {machine.ip}:{machine.port}")
+    logger.info(f"服务已关闭，状态已更新: {machine.ip}:{machine.port}")
+    scheduler_dispatch.shutdown()
+    logger.info('定时任务以关闭！')
 
 @asynccontextmanager
 async def machine_lifespan(app : FastAPI):
@@ -44,12 +51,12 @@ async def machine_lifespan(app : FastAPI):
         },
     )
     if created:
-        print(f"本机信息已注册: {machine.ip}:{machine.port}")
+        logger.info(f"本机信息已注册: {machine.ip}:{machine.port}")
     else:
-        print(f"本机信息已更新: {machine.ip}:{machine.port}")
+        logger.info(f"本机信息已更新: {machine.ip}:{machine.port}")
     # 启动上报心跳服务
     yield
     # 跟新本机状态
     machine.status = "1"
     await machine.save()
-    print(f"服务已关闭，状态已更新: {machine.ip}:{machine.port}")
+    logger.info(f"服务已关闭，状态已更新: {machine.ip}:{machine.port}")

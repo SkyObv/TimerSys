@@ -7,7 +7,7 @@ DISPATCH_CONFING = {
     "ip" : "127.0.0.1",
     "port" : "9010",
     "type" : "0",
-    "worker" : 1                                                     # worker启动参数
+    "worker" : 1                                                               # worker启动参数
 }
 # 从服务配置
 MACHINE_CONFING = {

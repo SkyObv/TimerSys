@@ -1,14 +1,11 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
+from apps.dispatch_main.views import get_machine_all_view
+from apps.dispatch_main.serilizes import GetALLMachineSerializes
 
 router = APIRouter(
     prefix="/dispatch",
     tags=["执行器管理模块"],
 )
-
-@router.post('/add/one')
-async def add_machine_one():
-    """添加一台执行器"""
-    pass
 
 @router.post('/delete/one')
 async def delete_machine_one():
@@ -18,13 +15,17 @@ async def delete_machine_one():
 @router.post('/modify/one')
 async def modify_machine_one():
     """修改一台执行器信息"""
+    pass
 
 @router.get('/get/one')
 async def get_machine_one():
     """获取单台夫执行器信息"""
     pass
 
-@router.get('/get/all')
-async def get_machine_all():
+@router.get('/get/all', response_model=GetALLMachineSerializes)
+async def get_machine_all(
+        request: Request,
+        page: int = 1,
+):
     """获取所有执行器信息"""
-    pass
+    return await get_machine_all_view(page=page,request=request)

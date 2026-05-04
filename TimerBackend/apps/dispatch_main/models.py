@@ -24,6 +24,7 @@ class Machine(Model):
         default="1"
     )
     create_time = fields.DatetimeField(auto_now_add=True,description="执行器创建时间")
+    online_time = fields.DatetimeField(auto_now=True,null=True,description="上次在线时间")
     heart_time = fields.DatetimeField(null=True,description="执行器上报心跳时间")
     class Meta:
         db_table = "machine"
