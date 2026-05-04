@@ -1,3 +1,6 @@
+"""
+运行此文件，生成启动文件
+"""
 from server.machines import create_app as create_machines_app
 from server.dispatch import create_app as create_dispatch_app
 from server import settings
@@ -19,7 +22,7 @@ echo ==========================================
 echo.
 
 echo 正在启动 调度器服务 (端口: {settings.DISPATCH_CONFING['port']}) ...
-start "Dispatch-Service" cmd /k "{python_exe}" -m uvicorn server.dispatch:create_app --factory ^
+start "Dispatch-Service" cmd /k "{python_exe}" -m uvicorn server.dispatch:create_app --reload ^
 --host {settings.DISPATCH_CONFING['ip']} ^
 --port {settings.DISPATCH_CONFING['port']} ^
 --workers {settings.DISPATCH_CONFING['worker']}
@@ -33,7 +36,7 @@ echo ==========================================
 echo.
 
 echo 正在启动 调度器服务 (端口: {settings.MACHINE_CONFING['port']}) ...
-start "Dispatch-Service" cmd /k "{python_exe}" -m uvicorn server.machines:create_app --factory ^
+start "Dispatch-Service" cmd /k "{python_exe}" -m uvicorn server.machines:create_app --reload ^
 --host {settings.MACHINE_CONFING['ip']} ^
 --port {settings.MACHINE_CONFING['port']} ^
 --workers {settings.MACHINE_CONFING['worker']}

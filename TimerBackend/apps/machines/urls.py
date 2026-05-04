@@ -2,10 +2,10 @@ from fastapi import APIRouter
 
 router = APIRouter(
     prefix="/machines",
-    tags=["执行器心跳模块"],
+    tags=["执行器模块"],
 )
 
-@router.get('/get/list')
-async def heartbeat_send():
-    """心跳发送"""
+@router.get("/ping")
+async def ping():
+    """在线测试"""
     pass

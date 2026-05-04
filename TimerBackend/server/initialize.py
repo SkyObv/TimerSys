@@ -7,6 +7,7 @@ import logging
 
 logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
 scheduler_dispatch = AsyncIOScheduler()                                        # 创建调度器
+scheduler_machine = AsyncIOScheduler()
 
 @asynccontextmanager
 async def dispatch_lifespan(app : FastAPI):
@@ -55,8 +56,13 @@ async def machine_lifespan(app : FastAPI):
     else:
         logger.info(f"本机信息已更新: {machine.ip}:{machine.port}")
     # 启动上报心跳服务
+    import apps.machines.task
+    scheduler_machine.start()
+    logger.info('定时任务以启动！')
     yield
     # 跟新本机状态
     machine.status = "1"
     await machine.save()
     logger.info(f"服务已关闭，状态已更新: {machine.ip}:{machine.port}")
+    scheduler_machine.shutdown()
+    logger.info('定时任务以关闭！')

@@ -6,7 +6,7 @@ echo ==========================================
 echo.
 
 echo 正在启动 调度器服务 (端口: 9000) ...
-start "Dispatch-Service" cmd /k "E:\pythonproject\timer-sys\TimerBackend\.venv\Scripts\python.exe" -m uvicorn server.machines:create_app --factory ^
+start "Dispatch-Service" cmd /k "E:\pythonproject\timer-sys\TimerBackend\.venv\Scripts\python.exe" -m uvicorn server.machines:create_app --reload ^
 --host 127.0.0.1 ^
 --port 9000 ^
 --workers 1

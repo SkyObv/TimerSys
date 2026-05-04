@@ -16,9 +16,15 @@ class MachineSerializes(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class GetALLMachineSerializes(BaseModel):
+    """获取所有机器信息"""
     now_page : int
     all_page : int
     all_data : int
     next_page : Optional[str]
     last_page : Optional[str]
     data : list[MachineSerializes]
+
+class HeartMachineRequestSerializes(BaseModel):
+    """心跳请求参数解析"""
+    ip : str
+    port : int
