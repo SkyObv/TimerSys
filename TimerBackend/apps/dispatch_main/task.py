@@ -3,6 +3,7 @@ from apscheduler.triggers.interval import IntervalTrigger
 import logging
 from apps.dispatch_main.models import Machine
 from datetime import datetime, timedelta, timezone
+from run import celery_app
 
 
 logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
@@ -18,3 +19,8 @@ async def heart_chack():
         heart_time__lt=now - timedelta(seconds=30)
     ).update(status="1")
     logger.warning(f"{count} 台机器已标记离线")
+
+@scheduler_dispatch.scheduled_job(IntervalTrigger(seconds=90), id="heartbeat")
+async def task_beat_chack():
+    """生产者"""
+    pass

@@ -9,7 +9,7 @@ import sys
 
 machines_app = create_machines_app()                                           # 执行器服务
 dispatch_app = create_dispatch_app()                                           # 调度器服务
-create_app = create_mycelery_app()                                             # 后台任务worker
+celery_app = create_mycelery_app()                                             # 后台任务worker
 
 if __name__ == "__main__":
     python_exe = sys.executable

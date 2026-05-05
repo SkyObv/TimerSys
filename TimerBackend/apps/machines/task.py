@@ -5,6 +5,7 @@ from server import settings
 from apps.dispatch_main.models import Machine
 import aiohttp
 from datetime import datetime, timezone
+from run import celery_app
 
 logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
 
@@ -35,3 +36,8 @@ async def heart_request():
     machine.heart_time = datetime.now(timezone.utc)
     await machine.save()
     logger.info(f"{machine.name}||{machine.ip}||{machine.port}:{machine.heart_time}上报心跳")
+
+@celery_app.task
+def dynamic_run_task():
+    """动态运行模块任务"""
+    pass
