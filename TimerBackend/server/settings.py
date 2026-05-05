@@ -17,6 +17,9 @@ MACHINE_CONFING = {
     "worker" : 1
 }
 
+# 协议配置
+HTTP_HEADER = "http"
+
 # Tortoise ORM 配置
 TORTOISE_ORM = {
     "connections": {
@@ -47,4 +50,21 @@ TORTOISE_ORM = {
         }
     },
     "timezone": "Asia/Shanghai",                                               # 时区设置
+}
+
+# celery 配置
+CELERY_CONFING = {
+    "broker_url" : "redis://localhost:6379/0",                                 # 消息队列
+    "result_backend" : "redis://localhost:6379/1",                             # 结果队列
+
+    "task_serializer" : 'json',
+    "result_serializer" : 'json',
+    "accept_content" : ['json'],
+
+    "timezone" : 'Asia/Shanghai',                                              # 使用的时区
+
+    "task_default_retry_delay" : 60,                                           # 60秒
+    "task_max_retries" : 5,                                                    # 任务失败默认重试次数
+    "worker_prefetch_multiplier" : 1,                                          # 一次性最大任务抓取数
+    "worker_max_tasks_per_child" : 500,                                        # 最大任务数限制
 }

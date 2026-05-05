@@ -24,7 +24,7 @@ async def heart_request():
     # 上报心跳
     async with aiohttp.ClientSession() as session:
         async with session.post(
-            url=f"http://{ip_main}:{port_main}/dispatch/heart",
+            url=f"{settings.HTTP_HEADER}://{ip_main}:{port_main}/dispatch/heart",
             json={
                 "ip" : ip,
                 "port" : port,
