@@ -7,6 +7,9 @@ from asgiref.sync import async_to_sync
 def create_app():
     app = Celery("Timer")
     app.conf.update(CELERY_CONFING)                                            # 加载配置文件
+    app.autodiscover_tasks([
+        "apps.machines.task",                                                  # 注册任务
+    ])
     return app
 
 
@@ -18,5 +21,5 @@ def init_db(**kwargs):
 
 @worker_shutdown.connect
 def close_db(**kwargs):
-    Tortoise.close_connections()
+    async_to_sync(Tortoise.close_connections)()
     print("已关闭数据库连接")

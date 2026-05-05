@@ -17,7 +17,7 @@ echo    正在启动执行器Worker
 echo ==========================================
 echo.
 start "Dispatch-Service" cmd /k "E:\pythonproject\timer-sys\TimerBackend\.venv\Scripts\python.exe" -m celery -A ^
-run.create_app ^
+run.celery_app ^
 worker -P solo
 echo 执行器Worker已启动
     

@@ -37,7 +37,7 @@ async def heart_request():
     await machine.save()
     logger.info(f"{machine.name}||{machine.ip}||{machine.port}:{machine.heart_time}上报心跳")
 
-@celery_app.task
+@celery_app.task(name="dynamic_run_task")
 def dynamic_run_task():
     """动态运行模块任务"""
     pass
