@@ -14,3 +14,7 @@ async def get_all_tasks(
 ):
     """获取所有任务列表"""
     return await get_all_tasks_view(page=page, request=request)
+
+@router.post("/create")
+async def create_task():
+    """创建一个任务"""

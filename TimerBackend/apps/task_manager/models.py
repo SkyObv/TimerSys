@@ -63,13 +63,6 @@ class TaskManager(Model):
     # 任务参数
     kwargs = fields.JSONField(default=dict, description="关键字参数 (JSON格式)")
 
-    # 日志追踪
-    uuid = fields.UUIDField(index=True, description="单个任务日志追踪唯一标识")
-    log = fields.ForeignKeyField(
-        "task_manager.TaskLog",
-        related_name="task_info"
-    )
-
     # 执行状态
     enabled = fields.BooleanField(default=True, description="是否启用")
     last_run_at = fields.DatetimeField(null=True, description="上一次执行时间")
@@ -81,7 +74,6 @@ class TaskManager(Model):
 
     class Meta:
         table = "celery_periodic_task"
-        # 确保任务要么指定 interval，要么指定 crontab，但在数据库层面通常允许都为null，由业务逻辑校验
 
     def __str__(self):
         return f"<PeriodicTask: {self.name}>"
