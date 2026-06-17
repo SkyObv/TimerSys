@@ -9,7 +9,7 @@ from run import celery_app
 
 logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
 
-@scheduler_machine.scheduled_job(IntervalTrigger(seconds=20), id="heartbeat")
+@scheduler_machine.scheduled_job(IntervalTrigger(seconds=20), id="heartbeat_1")
 async def heart_request():
     """上报心跳"""
     ip = settings.MACHINE_CONFING.get("ip")
@@ -35,7 +35,8 @@ async def heart_request():
             logger.info(f"响应数据:{data}")
     machine.heart_time = datetime.now(timezone.utc)
     await machine.save()
-    logger.info(f"{machine.name}||{machine.ip}||{machine.port}:{machine.heart_time}上报心跳")
+    logger.info(f"{machine.name}||{machine.ip}||{machine.port}:{machine.heart_time.astimezone()}上报心跳")
+    # 转为本地时间
 
 @celery_app.task(name="dynamic_run_task")
 def dynamic_run_task():

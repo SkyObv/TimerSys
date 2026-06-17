@@ -17,7 +17,6 @@ if __name__ == "__main__":
     bat_file_name_2 = "run_machines.bat"
 
     bat_content = f"""@echo off
-chcp 65001 > nul
 echo ==========================================
 echo    正在启动调度与执行器服务
 echo ==========================================
@@ -31,7 +30,6 @@ start "Dispatch-Service" cmd /k "{python_exe}" -m uvicorn server.dispatch:create
 echo 调度器服务已启动
     """
     bat_content_2 = f"""@echo off
-chcp 65001 > nul
 echo ==========================================
 echo    正在启动调度与执行器服务
 echo ==========================================

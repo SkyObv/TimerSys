@@ -12,6 +12,7 @@ class MachineSerializes(BaseModel):
     type : str
     create_time : datetime
     online_time : Optional[datetime]
+    heart_time : Optional[datetime]
 
     model_config = ConfigDict(from_attributes=True)
 

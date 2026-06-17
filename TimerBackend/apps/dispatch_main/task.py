@@ -8,7 +8,7 @@ from run import celery_app
 
 logger = logging.getLogger("uvicorn.error")                                    # 获取uvicorn的服务器日志
 
-@scheduler_dispatch.scheduled_job(IntervalTrigger(seconds=60), id="heartbeat")
+@scheduler_dispatch.scheduled_job(IntervalTrigger(seconds=60), id="heartbeat_0")
 async def heart_chack():
     """心跳检查"""
     logger.info("开始检查心跳")
@@ -20,7 +20,7 @@ async def heart_chack():
     ).update(status="1")
     logger.warning(f"{count} 台机器已标记离线")
 
-@scheduler_dispatch.scheduled_job(IntervalTrigger(seconds=90), id="heartbeat")
+@scheduler_dispatch.scheduled_job(IntervalTrigger(seconds=90), id="null")
 async def task_beat_chack():
     """生产者"""
     pass
