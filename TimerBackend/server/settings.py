@@ -39,15 +39,28 @@ TORTOISE_ORM = {
         }
     },
 
-    "apps": {
-        "models": {
+    "apps": {                                                                  # 模型命名空间
+        "dispatch_main": {
             "models": [                                                        # 模型路径
                 "apps.dispatch_main.models",
+            ],
+            "default_connection": "default",                                   # 默认连接
+            "migrations": "apps.dispatch_main.migrations",                     # 迁移文件位置
+        },
+        "machines": {
+            "models": [                                                        # 模型路径
                 "apps.machines.models",
             ],
             "default_connection": "default",                                   # 默认连接
-            "migrations": "apps.migrations",                                   # 迁移文件位置
-        }
+            "migrations": "apps.machines.migrations",                          # 迁移文件位置
+        },
+        "task_manager": {
+            "models": [
+                "apps.task_manager.models",
+            ],
+            "default_connection": "default",
+            "migrations": "apps.task_manager.migrations",
+        },
     },
     "timezone": "Asia/Shanghai",                                               # 时区设置
 }

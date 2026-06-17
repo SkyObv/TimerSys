@@ -1,4 +1,5 @@
 from tortoise.queryset import QuerySet
+from fastapi import HTTPException
 
 class Paginator:
     """分页类"""
@@ -46,6 +47,12 @@ class Paginator:
         """执行分页"""
         self.all_data = await self.queryset.count()
         self.all_page = (self.all_data + self.max_data - 1) // self.max_data if self.all_data > 0 else 1
+
+        if  self.now_page > self.all_page or self.now_page < 1:
+            raise HTTPException(
+                status_code=400,
+                detail=f"请求的页码无效"
+            )
 
         offset = (self.now_page - 1) * self.max_data
         self.data = await self.queryset.offset(offset).limit(self.max_data)
