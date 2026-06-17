@@ -11,3 +11,7 @@ async def get_all_tasks_view(page, request):
     )
     json_data = await paginator.paginate()
     return json_data
+
+async def create_timer_view(request):
+    """创建定时器"""
+    data = await request.json()
