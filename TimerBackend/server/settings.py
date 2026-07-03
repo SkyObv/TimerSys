@@ -23,7 +23,7 @@ HTTP_HEADER = "http"
 # Tortoise ORM 配置
 TORTOISE_ORM = {
     "connections": {
-        "default": {
+        "default": {                                                           # 数据库连接名称
             "engine": "tortoise.backends.mysql",
             # 数据库连接凭据
             "credentials": {
