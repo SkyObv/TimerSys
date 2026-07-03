@@ -38,4 +38,4 @@ class CreateTimerSerializes(BaseModel):
         minute : Optional[int]
     type : str
     interval : Optional[IntervalSerializes]
-    crontab : Optional[CreateTimerSerializes]
+    crontab : Optional[CrontabSerializes]
