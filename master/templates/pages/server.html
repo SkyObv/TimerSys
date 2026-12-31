@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import status_badge, info_row %}
+
+{% block title %}服务器管理 · TimerSys{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/server.css">
+{% endblock %}
+
+{% block body %}
+{% set nav_active = "server" %}
+{% include "components/navbar.html" %}
+
+<main class="app-main">
+    <div class="page-head">
+        <h1>服务器管理</h1>
+        <p>查看当前服务器、主服务与执行器的运行状态</p>
+    </div>
+
+    <div class="notice-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8.2v4.6"></path>
+            <path d="M12 16.2h.01"></path>
+        </svg>
+        后端接口尚未接入，当前显示为占位状态，接口就绪后替换为真实数据。
+    </div>
+
+    <section class="status-grid">
+        <article class="card stat-card">
+            <div class="card-head">
+                <h2>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="6" rx="1.6"></rect>
+                        <rect x="3" y="14" width="18" height="6" rx="1.6"></rect>
+                        <path d="M7 7h.01M7 17h.01"></path>
+                    </svg>
+                    当前服务器
+                </h2>
+                {{ status_badge("self-state") }}
+            </div>
+            <div class="info-list">
+                {{ info_row("主机名", "self-hostname") }}
+                {{ info_row("操作系统", "self-platform") }}
+                {{ info_row("运行时长", "self-uptime") }}
+                {{ info_row("启动时间", "self-started") }}
+            </div>
+        </article>
+
+        <article class="card stat-card">
+            <div class="card-head">
+                <h2>
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12h3.6l2.4-6 3.6 12 2.4-6h5"></path>
+                    </svg>
+                    主服务
+                </h2>
+                {{ status_badge("master-state") }}
+            </div>
+            <div class="info-list">
+                {{ info_row("服务地址", "master-address") }}
+                {{ info_row("运行时长", "master-uptime") }}
+                {{ info_row("版本号", "master-version") }}
+                {{ info_row("最后心跳", "master-heartbeat") }}
+            </div>
+        </article>
+    </section>
+
+    <section class="card executor-card">
+        <div class="card-head">
+            <h2>
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2.4"></rect>
+                    <rect x="9" y="9" width="6" height="6" rx="1.2"></rect>
+                </svg>
+                执行器服务器
+            </h2>
+            <span class="card-sub" id="executor-count">0 台</span>
+        </div>
+
+        <div class="table-wrap" id="executor-table" hidden>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>节点名称</th>
+                        <th>地址</th>
+                        <th>状态</th>
+                        <th>当前任务</th>
+                        <th>最后心跳</th>
+                    </tr>
+                </thead>
+                <tbody id="executor-body"></tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" id="executor-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2.4"></rect>
+                <rect x="9" y="9" width="6" height="6" rx="1.2"></rect>
+            </svg>
+            <strong>暂无执行器接入</strong>
+            <span>启动执行器节点后，运行状态会显示在这里</span>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block script %}
+<script src="/static/js/api.js"></script>
+<script src="/static/js/server.js"></script>
+{% endblock %}

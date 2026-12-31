@@ -121,6 +121,9 @@ dump.rdb
 appendonly.aof
 appendonlydir/
 
+# ---------- 数据库迁移文件 ----------
+master/apps/migrations/
+
 # ---------- 运行时临时文件 ----------
 *.pid
 *.pid.lock

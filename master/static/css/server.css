@@ -1,0 +1,22 @@
+/* 服务器管理页样式 */
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.status-grid .card-head .status {
+    margin-left: auto;
+}
+
+.executor-card .card-head h2 {
+    margin-right: auto;
+}
+
+@media (max-width: 820px) {
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+}

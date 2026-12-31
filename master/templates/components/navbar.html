@@ -1,0 +1,30 @@
+{% set _active = nav_active|default("server") %}
+<header class="app-nav">
+    <div class="nav-inner">
+        <a class="nav-brand" href="/server/page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 6.8v5.4l3.6 2.1"></path>
+            </svg>
+            <span>Timer<em>Sys</em></span>
+        </a>
+
+        <nav class="nav-links">
+            <a class="nav-link{% if _active == 'server' %} is-active{% endif %}" href="/server/page">服务器管理</a>
+            <a class="nav-link{% if _active == 'account' %} is-active{% endif %}{% if not nav_account_ready|default(False) %} is-disabled{% endif %}"
+               {%- if nav_account_ready|default(False) %} href="/account/page"{% else %} aria-disabled="true"{% endif %}>
+                账号管理{% if not nav_account_ready|default(False) %}<span class="nav-tag">待建设</span>{% endif %}
+            </a>
+        </nav>
+
+        <div class="nav-user">
+            <span class="avatar" id="nav-avatar">?</span>
+            <div class="nav-user-info">
+                <span class="nav-username" id="nav-username">-</span>
+                <span class="badge" id="nav-role">-</span>
+            </div>
+            <button class="btn btn-ghost nav-logout" type="button" id="logout-btn">退出登录</button>
+        </div>
+    </div>
+</header>

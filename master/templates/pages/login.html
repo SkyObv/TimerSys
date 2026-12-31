@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import form_field, submit_button %}
+
+{% block title %}TimerSys 登录{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+
+{% block body %}
+<div class="layout">
+    {% include "components/brand_panel.html" %}
+
+    <main class="panel">
+        <section class="tab-pane active" id="pane-login">
+            <header class="panel-head">
+                <h2>欢迎回来</h2>
+                <p>请使用管理员分配的账号登录系统</p>
+            </header>
+            <form id="login-form" autocomplete="on">
+                {{ form_field("login-username", "用户名", placeholder="请输入用户名", autocomplete="username") }}
+                {{ form_field("login-password", "密码", type="password", placeholder="请输入密码", autocomplete="current-password") }}
+                {{ submit_button("登录", button_id="login-submit", pending_text="登录中...") }}
+            </form>
+        </section>
+
+        {% include "components/message_box.html" %}
+
+        <footer class="panel-foot">TimerSys · 主从式定时调度任务系统</footer>
+    </main>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/static/js/api.js"></script>
+<script src="/static/js/login.js"></script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% macro form_field(name, label, type="text", placeholder="", autocomplete="off", required=True, hint="", value="") -%}
+<div class="field">
+    <label for="{{ name }}">{{ label }}{% if hint %}<span class="opt">{{ hint }}</span>{% endif %}</label>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}"
+           placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}"
+           {%- if value %} value="{{ value }}"{% endif %}
+           {%- if required %} required{% endif %}>
+</div>
+{%- endmacro %}
+
+{% macro form_select(name, label, options, required=True, hint="") -%}
+<div class="field">
+    <label for="{{ name }}">{{ label }}{% if hint %}<span class="opt">{{ hint }}</span>{% endif %}</label>
+    <select id="{{ name }}" name="{{ name }}"{% if required %} required{% endif %}>
+        {%- for text, val in options %}
+        <option value="{{ val }}">{{ text }}</option>
+        {%- endfor %}
+    </select>
+</div>
+{%- endmacro %}
+
+{% macro submit_button(text, button_id="", pending_text="提交中...") -%}
+<button class="btn" type="submit"{% if button_id %} id="{{ button_id }}"{% endif %}
+        data-text="{{ text }}" data-pending="{{ pending_text }}">{{ text }}</button>
+{%- endmacro %}
+
+{% macro kv_row(label, row_id) -%}
+<div class="kv-row"><span class="k">{{ label }}</span><span class="v" id="{{ row_id }}">-</span></div>
+{%- endmacro %}
+
+{% macro badge(badge_id) -%}
+<span class="badge" id="{{ badge_id }}">-</span>
+{%- endmacro %}
+
+{% macro status_badge(badge_id, state="unknown", text="待接入") -%}
+<span class="status status-{{ state }}" id="{{ badge_id }}"><i class="status-dot"></i>{{ text }}</span>
+{%- endmacro %}
+
+{% macro info_row(label, row_id, value="-") -%}
+<div class="info-row"><span class="info-label">{{ label }}</span><span class="info-value" id="{{ row_id }}">{{ value }}</span></div>
+{%- endmacro %}
