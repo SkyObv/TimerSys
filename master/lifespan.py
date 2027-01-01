@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 
 import settings
-from utils import close_redis, init_redis, utc_now
+from utils import close_redis, init_redis, save_master_node, utc_now
 from utils.system_info import collect_system_info, get_hostname, resolve_service_ip
 
 logger = logging.getLogger(__name__)
@@ -31,6 +31,7 @@ async def _ensure_master_node() -> None:
     """登记主服务节点：首次启动采集本机信息入库，已存在则跳过
 
     主服务即前端页面本身，不参与心跳上报，在线状态由进程存活决定。
+    登记完成后把节点写入 Redis 缓存，此后轮询接口只读 Redis，不再查库。
     """
     from db_models import Machine
 
@@ -45,6 +46,7 @@ async def _ensure_master_node() -> None:
             "主服务节点已登记，跳过采集 | id=%s 地址=%s 名称=%s",
             node.id, node.endpoint, node.name,
         )
+        await save_master_node(node)
         return None
 
     node = Machine(
@@ -61,6 +63,7 @@ async def _ensure_master_node() -> None:
         node.id, node.endpoint, node.name, node.os_name,
         node.cpu_cores, node.memory_total, node.disk_total, node.version,
     )
+    await save_master_node(node)
     return node
 
 

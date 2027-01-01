@@ -13,12 +13,16 @@ pydantic==2.14.4                  # 请求体与响应模型校验（serilizes �
 # 数据库（Tortoise-ORM + MySQL 异步驱动）
 tortoise-orm==1.2.0               # 异步 ORM，表结构由内置迁移管理
 asyncmy==0.3.0                    # MySQL 异步驱动，tortoise.backends.mysql 运行时必需
+cryptography==51.0.1              # MySQL 8 默认 caching_sha2_password 认证需 RSA 加密密码，缺失则连接即报 RuntimeError
 
 # 缓存
 redis==8.2.1                      # 异步 Redis 客户端，utils/redis_client 连接池
 
 # 定时任务
 APScheduler==3.11.4               # 主服务后台定时器，master/scheduler 周期采样
+
+# HTTP 客户端（从服务定时向主服务上报心跳，异步复用连接池）
+httpx==0.28.1                     # 从服务上报心跳用异步客户端，不阻塞定时器线程
 
 # 模板渲染
 Jinja2==3.1.6                     # FastAPI Jinja2Templates 渲染页面模板

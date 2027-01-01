@@ -12,7 +12,9 @@ import uuid
 import settings
 
 _CPU_SAMPLE_MAX_WINDOW = max(10.0, settings.RUNTIME_SAMPLE_INTERVAL_SECONDS * 3)   # CPU 采样窗口上限秒数，取采样间隔的 3 倍，超过则重新起算
+_CPU_SAMPLE_MIN_WINDOW = max(1.0, settings.RUNTIME_SAMPLE_INTERVAL_SECONDS / 2)   # CPU 采样窗口下限秒数，取采样间隔的一半，低于它则复用上次读数
 _CPU_SAMPLE: tuple[float, tuple[int, int, int]] | None = None                  # 上一次采样：(时刻, (空闲, 总计, 忙碌))
+_CPU_USAGE_LAST: float | None = None                                           # 上一次算出的使用率，窗口过短时直接复用
 
 
 def get_hostname() -> str:
@@ -115,17 +117,21 @@ def get_cpu_usage_percent() -> float | None:
     使用率只能由两次累计时间的差值推算，因此进程内保留上一次采样点：
     差值窗口即定时器的采样间隔；若距上次采样超过上限，说明定时器停摆过，
     此时平均值会严重失真，重新起算即可。
+    若距上次采样短于下限，说明同一进程内的其他任务刚采过，
+    此时窗口太短会让读数剧烈抖动，直接复用上次结果且不重置采样点。
     """
-    global _CPU_SAMPLE
+    global _CPU_SAMPLE, _CPU_USAGE_LAST
     now = time.monotonic()
     times = _read_cpu_times()
     if times[1] <= 0:                                                          # 累计时间读取失败
-        return None
+        return _CPU_USAGE_LAST
     if _CPU_SAMPLE is None:
         _CPU_SAMPLE = (now, times)
         return None
     last_at, last_times = _CPU_SAMPLE
     window = now - last_at
+    if window < _CPU_SAMPLE_MIN_WINDOW:                                        # 窗口过短，复用上次读数并保留原采样点
+        return _CPU_USAGE_LAST
     if window > _CPU_SAMPLE_MAX_WINDOW:                                        # 窗口过长，重新起算采样点
         _CPU_SAMPLE = (now, times)
         return None
@@ -134,11 +140,12 @@ def get_cpu_usage_percent() -> float | None:
     _CPU_SAMPLE = (now, times)
     if total_delta <= 0:                                                       # 无时间增量，无法计算
         return None
-    return round(min(100.0, max(0.0, busy_delta / total_delta * 100)), 1)
+    _CPU_USAGE_LAST = round(min(100.0, max(0.0, busy_delta / total_delta * 100)), 1)
+    return _CPU_USAGE_LAST
 
 
 def collect_runtime_info() -> dict:
-    """汇总本机实时性能指标，每次调用现场采集，不做任何缓存与持久化"""
+    """汇总本机实时性能指标，内存与磁盘每次现场采集，CPU 使用率由进程内两次采样差值推算"""
     memory_total, memory_used = get_memory_status_mb()
     disk_total, disk_used = get_disk_status_mb()
     return {

@@ -1,9 +1,6 @@
 from tortoise import fields
 from tortoise.models import Model
 
-import settings
-from utils import is_expired
-
 
 class Machine(Model):
     """服务节点表：一台机器可运行多个服务实例，按 ip + port 唯一标识一个实例"""
@@ -30,7 +27,6 @@ class Machine(Model):
         db_index=True,
         description="机器硬件指纹，用于归组同一台机器上的多个实例"
     )
-    last_heartbeat = fields.DatetimeField(null=True, description="最后一次心跳时间，仅子服务上报，主服务不写")
     is_active = fields.BooleanField(default=True, description="是否参与任务调度，管理员可下线维护")
     max_concurrency = fields.IntField(default=4, description="最大并发任务数")
     running_tasks = fields.IntField(default=0, description="当前运行任务数")
@@ -69,25 +65,21 @@ class Machine(Model):
         return self.service_type == self.SERVICE_WORKER
 
     @property
-    def is_online(self) -> bool:
-        """是否在线：主服务不参与心跳，能读到记录即说明进程存活；子服务按心跳超时判定"""
-        if self.is_master:
-            return True
-        return not is_expired(self.last_heartbeat, settings.HEARTBEAT_TIMEOUT_SECONDS)
-
-    @property
     def is_busy(self) -> bool:
         """任务是否已满"""
         return self.running_tasks >= self.max_concurrency
 
-    @property
-    def status(self) -> str:
-        """运行状态，由心跳与并发数推算，不落库以免产生脏数据"""
-        if not self.is_online:
+    def status(self, online: bool | None = None) -> str:
+        """运行状态：主服务不参与心跳，恒为在线；子服务按调用方传入的心跳判定结果推算
+
+        心跳只存在 Redis，模型自身无法异步读取，因此在线状态由视图层查好后传入。
+        """
+        if self.is_master:
+            online = True
+        if not online:
             return self.STATUS_OFFLINE
         return self.STATUS_BUSY if self.is_busy else self.STATUS_ONLINE
 
-    @property
-    def can_accept_task(self) -> bool:
+    def can_accept_task(self, online: bool | None = None) -> bool:
         """是否可接新任务：需为子服务、已启用、在线且未满载"""
-        return self.is_worker and self.is_active and self.is_online and not self.is_busy
+        return self.is_worker and self.is_active and bool(online) and not self.is_busy
