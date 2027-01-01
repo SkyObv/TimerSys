@@ -153,7 +153,12 @@ body {
 }
 
 .page-head {
-    margin-bottom: 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
 .page-head h1 {
@@ -167,6 +172,94 @@ body {
 .page-head p {
     margin: 0;
     font-size: 13px;
+    color: var(--text-muted);
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.refresh-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.btn-refresh svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn-refresh.is-loading svg {
+    animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- KPI 概览 ---------- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px 18px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    overflow: hidden;
+}
+
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), #9db0ff);
+}
+
+.kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .2px;
+    color: var(--text-muted);
+}
+
+.kpi-value {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.6px;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+    font-size: 12px;
     color: var(--text-muted);
 }
 
@@ -195,6 +288,7 @@ body {
     border: 1px solid var(--border);
     border-radius: 14px;
     background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
     overflow: hidden;
 }
 
@@ -202,7 +296,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 15px 20px;
+    padding: 14px 20px;
     border-bottom: 1px solid #f0f2f7;
 }
 
@@ -217,9 +311,20 @@ body {
 }
 
 .card-icon {
-    width: 18px;
-    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
     color: var(--accent);
+    background: #eef2ff;
+}
+
+.card-icon svg {
+    width: 17px;
+    height: 17px;
 }
 
 .card-sub {
@@ -255,6 +360,16 @@ body {
 .status-online .status-dot {
     background: #10b981;
     box-shadow: 0 0 0 3px rgba(16, 185, 129, .16);
+}
+
+.status-busy {
+    color: #b45309;
+    background: #fffbeb;
+}
+
+.status-busy .status-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, .16);
 }
 
 .status-offline {
@@ -341,6 +456,68 @@ body {
 
 .data-table tbody tr:hover {
     background: #fafbff;
+}
+
+.data-table .cell-name {
+    font-weight: 600;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.data-table .cell-address {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    color: #4b5563;
+    white-space: nowrap;
+}
+
+.data-table .cell-time {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ---------- 负载条 ---------- */
+.load-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 120px;
+}
+
+.load-bar {
+    position: relative;
+    width: 66px;
+    height: 6px;
+    border-radius: 99px;
+    background: #eef1f6;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.load-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width .2s;
+}
+
+.load-bar.is-busy span {
+    background: #f59e0b;
+}
+
+.load-bar.is-idle span {
+    background: #10b981;
+}
+
+.load-text {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 /* ---------- 空状态 ---------- */

@@ -1,3 +1,1 @@
-from .run import app, create_app
-
-__all__ = ["app", "create_app"]
+"""主服务包：负责任务管理与调度下发"""

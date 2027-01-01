@@ -2,21 +2,143 @@
 
 .status-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
 .status-grid .card-head .status {
     margin-left: auto;
 }
 
+.status-grid .info-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+}
+
+.status-grid .info-row:nth-last-child(-n+2) {
+    border-bottom: none;
+}
+
+/* 宽屏下主服务与本机性能并排，卡片宽度收窄，信息回退为单列避免拥挤 */
+@media (min-width: 1180px) {
+    .status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .status-grid .info-list {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    .status-grid .info-row:nth-last-child(-n+2) {
+        border-bottom: 1px dashed #eef1f6;
+    }
+
+    .status-grid .info-row:last-child {
+        border-bottom: none;
+    }
+}
+
+/* 本机性能卡片：指标条 */
+.metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 20px 20px;                                                    /* 与卡片头部左右内边距对齐，避免文字贴边 */
+}
+
+.metric-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.metric-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.metric-label {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.metric-value {
+    flex: 0 0 auto;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1f2937;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.metric-row:last-child {
+    padding-top: 12px;
+    border-top: 1px dashed #eef1f6;                                             /* 与上方占用指标分组，避免单行悬空 */
+}
+
+.metric-bar {
+    position: relative;
+    height: 6px;
+    border-radius: 99px;
+    background: #eef1f6;
+    overflow: hidden;
+}
+
+.metric-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--accent);
+    transition: width .35s ease;
+}
+
+.metric-bar.is-busy span {
+    background: #f59e0b;
+}
+
+.metric-bar.is-idle span {
+    background: #10b981;
+}
+
 .executor-card .card-head h2 {
     margin-right: auto;
 }
 
+.executor-card {
+    margin-bottom: 8px;
+}
+
 @media (max-width: 820px) {
-    .status-grid {
-        grid-template-columns: 1fr;
+    .status-grid .info-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .status-grid .info-row:nth-last-child(-n+2) {
+        border-bottom: 1px dashed #eef1f6;
+    }
+
+    .status-grid .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .page-head {
+        align-items: flex-start;
+    }
+
+    .page-actions {
+        width: 100%;
+        justify-content: space-between;
     }
 }

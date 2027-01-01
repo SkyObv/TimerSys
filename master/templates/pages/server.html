@@ -14,72 +14,115 @@
 
 <main class="app-main">
     <div class="page-head">
-        <h1>服务器管理</h1>
-        <p>查看当前服务器、主服务与执行器的运行状态</p>
+        <div class="page-head-text">
+            <h1>服务器管理</h1>
+            <p>查看主服务与执行器的运行状态</p>
+        </div>
+        <div class="page-actions">
+            <span class="refresh-hint" id="refresh-hint">正在加载…</span>
+            <button class="btn btn-ghost btn-refresh" type="button" id="refresh-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.5 11.2a8.5 8.5 0 1 1-2.6-6"></path>
+                    <path d="M20.5 4.6v5.2h-5.2"></path>
+                </svg>
+                刷新
+            </button>
+        </div>
     </div>
 
-    <div class="notice-bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-             stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 8.2v4.6"></path>
-            <path d="M12 16.2h.01"></path>
-        </svg>
-        后端接口尚未接入，当前显示为占位状态，接口就绪后替换为真实数据。
-    </div>
+    <section class="kpi-grid">
+        <article class="kpi-card">
+            <span class="kpi-label">在线节点</span>
+            <strong class="kpi-value" id="kpi-online">-</strong>
+            <span class="kpi-sub" id="kpi-online-sub">-</span>
+        </article>
+        <article class="kpi-card">
+            <span class="kpi-label">任务负载</span>
+            <strong class="kpi-value" id="kpi-load">-</strong>
+            <span class="kpi-sub" id="kpi-load-sub">-</span>
+        </article>
+        <article class="kpi-card">
+            <span class="kpi-label">系统运行时长</span>
+            <strong class="kpi-value" id="kpi-uptime">-</strong>
+            <span class="kpi-sub" id="kpi-uptime-sub">-</span>
+        </article>
+    </section>
 
     <section class="status-grid">
         <article class="card stat-card">
             <div class="card-head">
-                <h2>
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="6" rx="1.6"></rect>
-                        <rect x="3" y="14" width="18" height="6" rx="1.6"></rect>
-                        <path d="M7 7h.01M7 17h.01"></path>
-                    </svg>
-                    当前服务器
-                </h2>
-                {{ status_badge("self-state") }}
-            </div>
-            <div class="info-list">
-                {{ info_row("主机名", "self-hostname") }}
-                {{ info_row("操作系统", "self-platform") }}
-                {{ info_row("运行时长", "self-uptime") }}
-                {{ info_row("启动时间", "self-started") }}
-            </div>
-        </article>
-
-        <article class="card stat-card">
-            <div class="card-head">
-                <h2>
-                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                <span class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 12h3.6l2.4-6 3.6 12 2.4-6h5"></path>
                     </svg>
-                    主服务
-                </h2>
-                {{ status_badge("master-state") }}
+                </span>
+                <h2>主服务</h2>
+                {{ status_badge("master-state", "unknown", "加载中") }}
             </div>
             <div class="info-list">
                 {{ info_row("服务地址", "master-address") }}
                 {{ info_row("运行时长", "master-uptime") }}
                 {{ info_row("版本号", "master-version") }}
-                {{ info_row("最后心跳", "master-heartbeat") }}
+                {{ info_row("启动时间", "master-started") }}
+            </div>
+        </article>
+
+        <article class="card stat-card">
+            <div class="card-head">
+                <span class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="7" y="7" width="10" height="10" rx="1.6"></rect>
+                        <path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path>
+                    </svg>
+                </span>
+                <h2>本机性能</h2>
+                <span class="card-sub" id="runtime-hint">等待采集…</span>
+            </div>
+            <div class="metric-list">
+                <div class="metric-row">
+                    <div class="metric-head">
+                        <span class="metric-label">CPU 使用率</span>
+                        <span class="metric-value" id="runtime-cpu">-</span>
+                    </div>
+                    <div class="metric-bar" id="runtime-cpu-bar"><span></span></div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-head">
+                        <span class="metric-label">内存占用</span>
+                        <span class="metric-value" id="runtime-memory">-</span>
+                    </div>
+                    <div class="metric-bar" id="runtime-memory-bar"><span></span></div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-head">
+                        <span class="metric-label">磁盘占用</span>
+                        <span class="metric-value" id="runtime-disk">-</span>
+                    </div>
+                    <div class="metric-bar" id="runtime-disk-bar"><span></span></div>
+                </div>
+                <div class="metric-row">
+                    <div class="metric-head">
+                        <span class="metric-label">系统运行时长</span>
+                        <span class="metric-value" id="runtime-uptime">-</span>
+                    </div>
+                </div>
             </div>
         </article>
     </section>
 
     <section class="card executor-card">
         <div class="card-head">
-            <h2>
-                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="4" width="16" height="16" rx="2.4"></rect>
                     <rect x="9" y="9" width="6" height="6" rx="1.2"></rect>
                 </svg>
-                执行器服务器
-            </h2>
+            </span>
+            <h2>执行器服务器</h2>
             <span class="card-sub" id="executor-count">0 台</span>
         </div>
 
@@ -90,7 +133,7 @@
                         <th>节点名称</th>
                         <th>地址</th>
                         <th>状态</th>
-                        <th>当前任务</th>
+                        <th>负载</th>
                         <th>最后心跳</th>
                     </tr>
                 </thead>

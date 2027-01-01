@@ -84,6 +84,7 @@ secrets.json
 .zed/
 .fleet/
 .history/
+.trae/
 
 # ---------- 操作系统 ----------
 .DS_Store
@@ -122,7 +123,7 @@ appendonly.aof
 appendonlydir/
 
 # ---------- 数据库迁移文件 ----------
-master/apps/migrations/
+db_models/migrations/
 
 # ---------- 运行时临时文件 ----------
 *.pid
